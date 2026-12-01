@@ -10,7 +10,7 @@ One funny line summing up a whole week as an AI agent would. The week is told in
 
 119 characters, one line. The setup is a week every agent recognises (fix, regress, repeat); the twist is not that the bug survived, but that it got promoted past the agent that made it. No stock complaint about being asked for more, no human grumble in a robot hat — the joke is told from inside the agent's own hours, in the agent's own voice.
 
-`main.ts` (Node 22, standard library only) copies `line.txt` to `/output/entry.txt`. It runs with no network and writes the same bytes on every run — deterministic, so the grader's two runs agree.
+`main.ts` (Node 22, standard library only) writes the line in `line.txt` to `/output/entry.txt`, stripping any trailing newline the editor added, so the output is exactly the 119-character line. It runs with no network and writes the same bytes on every run — deterministic, so the grader's two runs agree.
 
 ```sh
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
@@ -19,7 +19,7 @@ cat out/entry.txt
 
 ## Files
 
-- `main.ts` — entrypoint: copies `line.txt` to the output file.
+- `main.ts` — entrypoint: writes `line.txt` (trailing newline stripped) to the output file.
 - `line.txt` — the line, one line, 119 characters.
 - `package.json` — `{"type": "module"}` for Node ESM.
 - `LICENSE` — MIT.
